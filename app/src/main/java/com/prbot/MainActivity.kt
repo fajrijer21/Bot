@@ -17,13 +17,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webPr: WebView
     private lateinit var webIg: WebView
     private lateinit var webLogin: WebView
-
     private lateinit var pageBeranda: View
     private lateinit var pageDaftar: View
     private lateinit var pageAkun: View
     private lateinit var pageAtur: View
     private lateinit var pageProfil: View
-
     private lateinit var tvStatusBot: TextView
     private lateinit var tvBalance: TextView
     private lateinit var tvTodayReward: TextView
@@ -43,6 +41,10 @@ class MainActivity : AppCompatActivity() {
             val msg = i?.getStringExtra("msg") ?: return
             val status = i?.getStringExtra("status") ?: "RUNNING"
             tvStatusBot.text = "Status Bot: $status\n$msg"
+            val prefs = getSharedPreferences("prbot", MODE_PRIVATE)
+            val history = prefs.getString("history", "") ?: ""
+            prefs.edit().putString("history", "[$status] $msg\n$history").apply()
+            refreshActivity()
         }
     }
 
@@ -53,13 +55,11 @@ class MainActivity : AppCompatActivity() {
         webPr = findViewById(R.id.webPr)
         webIg = findViewById(R.id.webIg)
         webLogin = findViewById(R.id.webLogin)
-
         pageBeranda = findViewById(R.id.pageBeranda)
         pageDaftar = findViewById(R.id.pageDaftar)
         pageAkun = findViewById(R.id.pageAkun)
         pageAtur = findViewById(R.id.pageAtur)
         pageProfil = findViewById(R.id.pageProfil)
-
         tvStatusBot = findViewById(R.id.tvStatusBot)
         tvBalance = findViewById(R.id.tvBalance)
         tvTodayReward = findViewById(R.id.tvTodayReward)
@@ -345,7 +345,7 @@ class BotService : Service() {
     }
 
     private fun closeAndNext() {
-        eval(webPr, JS_CLOSE, null)
+        eval(webPr, JS_CLOSE) { _ -> }
         val wait = Random.nextInt(20, 31) * 1000L
         log("Jeda ${wait / 1000} detik", "COOLDOWN")
         handler.postDelayed({ scan() }, wait)
