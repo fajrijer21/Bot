@@ -5,19 +5,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Area Konten (Ganti per tab) -->
     <FrameLayout
         android:id="@+id/contentArea"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <!-- ================= TAB 1: BERANDA ================= -->
+        <!-- TAB 1: BERANDA -->
         <ScrollView
             android:id="@+id/pageBeranda"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
-
             <LinearLayout
                 android:orientation="vertical"
                 android:padding="16dp"
@@ -49,7 +47,6 @@
                         android:layout_height="wrap_content"/>
                 </LinearLayout>
 
-                <!-- Kartu Ringkasan -->
                 <LinearLayout
                     android:orientation="vertical"
                     android:background="#141A23"
@@ -103,7 +100,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Aktivitas Terakhir (Dikeataskan & 4 baris) -->
                 <TextView
                     android:text="Aktivitas terakhir"
                     android:textColor="#8B949E"
@@ -120,11 +116,9 @@
                     android:padding="4dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <!-- 4 baris aktivitas di-generate dari kode -->
                     <TextView android:id="@+id/tvActEmpty" android:text="Belum ada aktivitas." android:textColor="#8B949E" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
                 </LinearLayout>
 
-                <!-- Status Bot -->
                 <TextView
                     android:id="@+id/tvStatusBot"
                     android:text="Status Bot: SIAGA"
@@ -137,7 +131,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- ================= TAB 2: DAFTAR TUGAS SEMUA PLATFORM ================= -->
+        <!-- TAB 2: DAFTAR TUGAS -->
         <ScrollView
             android:id="@+id/pageDaftar"
             android:visibility="gone"
@@ -155,7 +149,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- ================= TAB 3: AKUN TERHUBUNG ================= -->
+        <!-- TAB 3: AKUN TERHUBUNG -->
         <ScrollView
             android:id="@+id/pageAkun"
             android:visibility="gone"
@@ -168,16 +162,14 @@
                 android:layout_height="wrap_content">
                 <TextView android:text="Akun yang Terhubung" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:text="Hubungkan akun untuk platform yang tersedia di PR Social." android:textColor="#8B949E" android:textSize="11sp" android:layout_marginBottom="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-
                 <EditText android:id="@+id/etAkunPlatform" android:hint="Nama akun / username" android:textColorHint="#8B949E" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
                 <Spinner android:id="@+id/spinnerPlatform" android:background="#141A23" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp"/>
                 <Button android:id="@+id/btnTambahAkun" android:text="Tambah / Hubungkan Akun" android:backgroundTint="#22C55E" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
                 <LinearLayout android:id="@+id/accountListContainer" android:orientation="vertical" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </LinearLayout>
         </ScrollView>
 
-        <!-- ================= TAB 4: PENGATURAN AKUN ================= -->
+        <!-- TAB 4: PENGATURAN AKUN -->
         <ScrollView
             android:id="@+id/pageAtur"
             android:visibility="gone"
@@ -190,11 +182,9 @@
                 android:layout_height="wrap_content">
                 <TextView android:text="Pengaturan Akun" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:text="Atur batasan otomatis untuk tiap akun." android:textColor="#8B949E" android:textSize="11sp" android:layout_marginBottom="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-
                 <TextView android:text="Pilih Akun" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <Spinner android:id="@+id/spinnerAkunSetting" android:background="#141A23" android:layout_marginBottom="10dp" android:layout_width="match_parent" android:layout_height="48dp"/>
 
-                <!-- Form pengaturan sesuai foto -->
                 <TextView android:text="Reward minimum" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <EditText android:id="@+id/etMinReward" android:inputType="numberDecimal" android:text="0" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_marginBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
 
@@ -222,7 +212,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <!-- ================= TAB 5: PROFIL ================= -->
+        <!-- TAB 5: PROFIL -->
         <ScrollView
             android:id="@+id/pageProfil"
             android:visibility="gone"
@@ -245,12 +235,13 @@
         </ScrollView>
     </FrameLayout>
 
-    <!-- ================= BOTTOM NAVIGATION (5 TAB) ================= -->
+    <!-- BOTTOM NAVIGATION -->
     <LinearLayout
         android:orientation="horizontal"
         android:background="#10161F"
         android:paddingVertical="6dp"
         android:layout_width="match_parent"
         android:layout_height="64dp">
-
-        <Button android:id="@+id/navBeranda" android:text="Beranda" android:textSize="10sp" android:backgroundTint="#4F7CFF" android:textColor="#FFFFFF" android:layout_w
+        <Button android:id="@+id/navBeranda" android:text="Beranda" android:textSize="10sp" android:backgroundTint="#4F7CFF" android:textColor="#FFFFFF" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
+        <Button android:id="@+id/navDaftar" android:text="Daftar" android:textSize="10sp" android:backgroundTint="#10161F" android:textColor="#8B949E" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
+        <Button android:id="@+id/navAkun" android:text="Akun" android:textSize="10sp" android:backgroundTint="#10161F" android:textColor="#8B949E" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_pare
