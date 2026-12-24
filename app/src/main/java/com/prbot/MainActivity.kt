@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var accountListContainer: LinearLayout
 
     private val platforms = arrayOf("Instagram", "TikTok", "X (Twitter)", "MAX", "Threads", "GitHub", "YouTube")
-    private val accounts = mutableListOf<String>()
+    private val accounts = mutableListOf("ADMIN")
 
     private val logReceiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context?, i: Intent?) {
@@ -83,7 +83,6 @@ class MainActivity : AppCompatActivity() {
         }
         init(webPr); init(webIg); init(webLogin)
 
-        // Bottom Nav
         val navButtons = listOf(
             findViewById<Button>(R.id.navBeranda) to pageBeranda,
             findViewById<Button>(R.id.navDaftar) to pageDaftar,
@@ -105,14 +104,11 @@ class MainActivity : AppCompatActivity() {
             btn.setOnClickListener { switchTab(btn, page) }
         }
 
-        // Setup Spinners
         val spinnerPlatform = findViewById<Spinner>(R.id.spinnerPlatform)
         spinnerPlatform.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, platforms)
         val spinnerAkunSetting = findViewById<Spinner>(R.id.spinnerAkunSetting)
-        accounts.add("ADMIN")
         spinnerAkunSetting.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, accounts)
 
-        // Tambah Akun
         findViewById<Button>(R.id.btnTambahAkun).setOnClickListener {
             val nama = findViewById<EditText>(R.id.etAkunPlatform).text.toString().trim()
             if (nama.isNotEmpty()) {
@@ -122,7 +118,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Start/Stop Bot
         findViewById<Button>(R.id.btnStartBot).setOnClickListener {
             ContextCompat.startForegroundService(this, Intent(this, BotService::class.java))
             tvStatusBot.text = "Status Bot: RUNNING"
@@ -131,15 +126,13 @@ class MainActivity : AppCompatActivity() {
             stopService(Intent(this, BotService::class.java))
             tvStatusBot.text = "Status Bot: STOPPED"
         }
-
-        // Login PR Social
         findViewById<Button>(R.id.btnLoginPR).setOnClickListener {
             webLogin.visibility = View.VISIBLE
             webLogin.loadUrl("https://pr.social/dashboard")
         }
 
-        // Scan daftar tugas semua platform
         findViewById<Button>(R.id.btnRefreshTasks).setOnClickListener {
+            webPr.loadUrl("https://pr.social/tasks?net=instagram")
             webPr.evaluateJavascript("""
                 (function(){
                   const res=[];
@@ -172,7 +165,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshActivity() {
-        // 4 baris aktivitas terakhir (dummy/real dari storage)
         val prefs = getSharedPreferences("prbot", MODE_PRIVATE)
         val history = prefs.getString("history", "") ?: ""
         activityContainer.removeAllViews()
@@ -249,10 +241,7 @@ class BotService : Service() {
             try {
                 val arr = JSONArray(raw.replace("\\\"", "\""))
                 val candidates = mutableListOf<JSONObject>()
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    candidates.add(o)
-                }
+                for (i in 0 until arr.length()) candidates.add(arr.getJSONObject(i))
                 if (candidates.isEmpty()) {
                     emptyCount++
                     log("Tugas kosong (#$emptyCount)", "WAITING")
@@ -348,4 +337,136 @@ class BotService : Service() {
                 log("Sedang ditinjau ✅", "COOLDOWN")
                 closeAndNext()
             } else {
-                eval(webPr, JS_CL
+                eval(webPr, JS_CLICK_PERIKSA) { _ ->
+                    handler.postDelayed({ clickPeriksa(retry + 1) }, 2000)
+                }
+            }
+        }
+    }
+
+    private fun closeAndNext() {
+        eval(webPr, JS_CLOSE, null)
+        val wait = Random.nextInt(20, 31) * 1000L
+        log("Jeda ${wait / 1000} detik", "COOLDOWN")
+        handler.postDelayed({ scan() }, wait)
+    }
+
+    private fun eval(w: WebView, js: String, cb: ((String) -> Unit)?) {
+        w.evaluateJavascript(js) { raw ->
+            val clean = raw?.trim()?.trim('"') ?: ""
+            cb?.invoke(clean)
+        }
+    }
+
+    private fun log(msg: String, status: String) {
+        val t = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())
+        sendBroadcast(Intent("BOT_LOG").putExtra("msg", "[$t] $msg").putExtra("status", status))
+        startForeground(1, buildNotification(msg))
+    }
+
+    private fun buildNotification(text: String): Notification {
+        val ch = "bot"
+        val nm = getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(NotificationChannel(ch, "Bot", NotificationManager.IMPORTANCE_LOW))
+        }
+        return NotificationCompat.Builder(this, ch)
+            .setContentTitle("PR Bot Studio")
+            .setContentText(text)
+            .setSmallIcon(android.R.drawable.ic_menu_manage)
+            .build()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    companion object {
+        const val JS_SCAN_TASKS = """
+            (function() {
+              const seen = new Set(), res = [];
+              document.querySelectorAll('div, li, article').forEach(el => {
+                const t = (el.innerText || '').trim();
+                if (t.length > 300) return;
+                if (!/Instagram/i.test(t)) return;
+                if (!/Ikuti|Sukai|Komentar/i.test(t)) return;
+                const acc = (t.match(/@[a-zA-Z0-9._]+/) || [''])[0];
+                const rew = (t.match(/\\$[0-9.]+/) || ['$0'])[0].replace('$','');
+                if (seen.has(acc)) return; seen.add(acc);
+                const act = /Ikuti/i.test(t) ? 'follow' : /Sukai/i.test(t) ? 'like' : 'comment';
+                res.push({ account: acc, reward: parseFloat(rew), action: act, platform: 'instagram' });
+              });
+              return JSON.stringify(res);
+            })()
+        """
+        const val JS_CLICK_TASK = """
+            (function() {
+              const rows = [...document.querySelectorAll('div, li, article')];
+              for (const el of rows) {
+                if ((el.innerText || '').includes('__ACC__') && el.innerText.length < 300) {
+                  el.click(); return 'CLICKED';
+                }
+              }
+              return 'NOT_FOUND';
+            })()
+        """
+        const val JS_CHECK_START = """
+            (function() {
+              const txt = document.body.innerText || '';
+              if (/teks komentar habis/i.test(txt)) return 'EXHAUSTED';
+              const btn = [...document.querySelectorAll('button')].find(b => /^Mulai\\b/i.test((b.innerText||'').trim()));
+              if (!btn) return 'NO_BUTTON';
+              const t = (btn.innerText||'').trim();
+              if (/Mulai dalam/i.test(t) || btn.disabled) return 'COOLDOWN:' + t;
+              return 'READY';
+            })()
+        """
+        const val JS_CLICK_START = """
+            (function() {
+              const btn = [...document.querySelectorAll('button')].find(b => /^Mulai\\b/i.test((b.innerText||'').trim()));
+              if (!btn) return 'NO_BUTTON';
+              btn.click(); return 'CLICKED';
+            })()
+        """
+        const val JS_EXTRACT = """
+            (function() {
+              const link = [...document.querySelectorAll('a[href*="instagram.com"]')].find(a => a.offsetParent !== null);
+              return JSON.stringify({ url: link ? link.href : '' });
+            })()
+        """
+        const val JS_IG_CHECK = """
+            (function() {
+              if (/accounts\\/login/i.test(location.href)) return 'YES';
+              if (/log in to instagram/i.test(document.body.innerText||'')) return 'YES';
+              return 'NO';
+            })()
+        """
+        const val JS_IG_FOLLOW = """
+            (function() {
+              const btn = [...document.querySelectorAll('button, div[role="button"]')]
+                .find(b => /^(follow|ikuti)$/i.test((b.innerText||'').trim()));
+              if (!btn) return 'NO_FOLLOW';
+              btn.click(); return 'CLICKED';
+            })()
+        """
+        const val JS_CHECK_SUBMITTED = """
+            (function() {
+              return /sedang ditinjau|dikirim untuk ditinjau/i.test(document.body.innerText||'') ? 'YES' : 'NO';
+            })()
+        """
+        const val JS_CLICK_PERIKSA = """
+            (function() {
+              const btn = [...document.querySelectorAll('button')]
+                .find(b => /periksa follow saya/i.test((b.innerText||'').trim()));
+              if (!btn) return 'NO_BTN';
+              btn.click(); return 'CLICKED';
+            })()
+        """
+        const val JS_CLOSE = """
+            (function() {
+              const btn = [...document.querySelectorAll('button')]
+                .find(b => /close|tutup/i.test((b.getAttribute('aria-label')||'') + (b.innerText||'')) || (b.innerText||'').trim() === '✕');
+              if (btn) btn.click();
+              return 'DONE';
+            })()
+        """
+    }
+}
