@@ -1,120 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:background="#0B0F14"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0A0E14">
 
-    <FrameLayout
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent">
 
-        <!-- TAB 1: BERANDA -->
-        <ScrollView android:id="@+id/pageBeranda" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Beranda" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <LinearLayout android:orientation="vertical" android:background="#141A23" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-                        <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-                            <TextView android:text="Hari ini" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                            <TextView android:id="@+id/tvTodayReward" android:text="+0,0000" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                            <TextView android:id="@+id/tvTodayCount" android:text="reward dari 0 aksi" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- TAB 1: BERANDA -->
+            <ScrollView android:id="@+id/pageBeranda" android:layout_width="match_parent" android:layout_height="match_parent">
+                <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:text="Beranda" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content"/>
+                        <TextView android:text="Premium · 3000 hari" android:textColor="#4ADE80" android:textSize="10sp" android:background="#122B22" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:orientation="horizontal" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <Button android:id="@+id/btnLoginPR" android:text="Login PR" android:textSize="10sp" android:backgroundTint="#3B82F6" android:textColor="#FFFFFF" android:layout_weight="1" android:layout_width="0dp" android:layout_height="40dp"/>
+                        <Button android:id="@+id/btnLoginIG" android:text="Login IG" android:textSize="10sp" android:backgroundTint="#E1306C" android:textColor="#FFFFFF" android:layout_marginStart="6dp" android:layout_weight="1" android:layout_width="0dp" android:layout_height="40dp"/>
+                        <Button android:id="@+id/btnStartQuick" android:text="Start" android:textSize="10sp" android:backgroundTint="#22C55E" android:textColor="#FFFFFF" android:layout_marginStart="6dp" android:layout_weight="1" android:layout_width="0dp" android:layout_height="40dp"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:orientation="vertical" android:background="#141A23" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
+                                <TextView android:text="Hari ini" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:id="@+id/tvTodayReward" android:text="—" android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:id="@+id/tvTodayCount" android:text="0 aksi" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <LinearLayout android:orientation="vertical" android:gravity="end" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <TextView android:text="Saldo pr.social" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:id="@+id/tvBalance" android:text="—" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
                         </LinearLayout>
-                        <LinearLayout android:orientation="vertical" android:gravity="end" android:layout_width="wrap_content" android:layout_height="wrap_content">
-                            <TextView android:text="Saldo pr.social" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                            <TextView android:id="@+id/tvBalance" android:text="0,0000" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <View android:background="#1E2633" android:layout_marginVertical="12dp" android:layout_width="match_parent" android:layout_height="1dp"/>
+                        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                            <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
+                                <TextView android:text="Follow" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:id="@+id/tvStatFollow" android:text="0" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
+                                <TextView android:text="Like" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:id="@+id/tvStatLike" android:text="0" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
+                                <TextView android:text="Komentar" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                <TextView android:id="@+id/tvStatComment" android:text="0" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
-                    <View android:background="#1E2633" android:layout_marginVertical="12dp" android:layout_width="match_parent" android:layout_height="1dp"/>
-                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
-                        <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-                            <TextView android:text="Follow" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                            <TextView android:id="@+id/tvStatFollow" android:text="0" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        </LinearLayout>
-                        <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-                            <TextView android:text="Like" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                            <TextView android:id="@+id/tvStatLike" android:text="0" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        </LinearLayout>
-                        <LinearLayout android:orientation="vertical" android:layout_weight="1" android:layout_width="0dp" android:layout_height="wrap_content">
-                            <TextView android:text="Komentar" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                            <TextView android:id="@+id/tvStatComment" android:text="0" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        </LinearLayout>
+
+                    <TextView android:text="Aktivitas terakhir" android:textColor="#8B949E" android:textSize="12sp" android:layout_marginTop="14dp" android:layout_marginBottom="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <LinearLayout android:id="@+id/activityContainer" android:orientation="vertical" android:background="#141A23" android:padding="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <TextView android:id="@+id/tvStatusBot" android:text="Status Bot: SIAGA" android:textColor="#E0B85C" android:textSize="12sp" android:padding="10dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <TextView android:id="@+id/tvLiveLog" android:text="" android:textColor="#3FB950" android:fontFamily="monospace" android:textSize="10sp" android:padding="10dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 2: DAFTAR -->
+            <ScrollView android:id="@+id/pageDaftar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="Semua Tugas Tersedia" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <Button android:id="@+id/btnRefreshTasks" android:text="Muat Ulang Daftar Tugas" android:backgroundTint="#3B82F6" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <LinearLayout android:id="@+id/taskListContainer" android:orientation="vertical" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 3: AKUN -->
+            <ScrollView android:id="@+id/pageAkun" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="Akun yang Terhubung" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <EditText android:id="@+id/etAkunPlatform" android:hint="Nama akun" android:textColorHint="#8B949E" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <Spinner android:id="@+id/spinnerPlatform" android:background="#141A23" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp"/>
+                    <Button android:id="@+id/btnTambahAkun" android:text="Tambah Akun" android:backgroundTint="#22C55E" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <LinearLayout android:id="@+id/accountListContainer" android:orientation="vertical" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 4: ATUR -->
+            <ScrollView android:id="@+id/pageAtur" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="Pengaturan Akun" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <Spinner android:id="@+id/spinnerAkunSetting" android:background="#141A23" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp"/>
+                    <EditText android:id="@+id/etMinDelay" android:inputType="number" android:text="20" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <EditText android:id="@+id/etMaxDelay" android:inputType="number" android:text="30" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <EditText android:id="@+id/etLimitFollow" android:inputType="number" android:text="0" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <Button android:id="@+id/btnStartBot" android:text="Mulai Bot" android:backgroundTint="#22C55E" android:textColor="#FFFFFF" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                    <Button android:id="@+id/btnStopBot" android:text="Hentikan Bot" android:backgroundTint="#EF4444" android:textColor="#FFFFFF" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- TAB 5: PROFIL -->
+            <ScrollView android:id="@+id/pageProfil" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+                <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:text="Profil Saya" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    <LinearLayout android:orientation="vertical" android:background="#141A23" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:text="Saldo Tersedia" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/tvProfilSaldo" android:text="—" android:textColor="#4ADE80" android:textSize="28sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                     </LinearLayout>
+                    <Button android:id="@+id/btnTarikSaldo" android:text="Tarik Saldo" android:backgroundTint="#F59E0B" android:textColor="#000000" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
                 </LinearLayout>
-                <TextView android:text="Aktivitas terakhir" android:textColor="#8B949E" android:textSize="12sp" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <LinearLayout android:id="@+id/activityContainer" android:orientation="vertical" android:background="#141A23" android:padding="4dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <TextView android:id="@+id/tvStatusBot" android:text="Status Bot: SIAGA" android:textColor="#E0B85C" android:textSize="12sp" android:padding="10dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </ScrollView>
+            </ScrollView>
+        </FrameLayout>
 
-        <!-- TAB 2: DAFTAR TUGAS -->
-        <ScrollView android:id="@+id/pageDaftar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Semua Tugas Tersedia" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <Button android:id="@+id/btnRefreshTasks" android:text="Muat Ulang Daftar Tugas" android:backgroundTint="#3B82F6" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <LinearLayout android:id="@+id/taskListContainer" android:orientation="vertical" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- TAB 3: AKUN TERHUBUNG -->
-        <ScrollView android:id="@+id/pageAkun" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Akun yang Terhubung" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etAkunPlatform" android:hint="Nama akun" android:textColorHint="#8B949E" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_marginTop="10dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <Spinner android:id="@+id/spinnerPlatform" android:background="#141A23" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp"/>
-                <Button android:id="@+id/btnTambahAkun" android:text="Tambah Akun" android:backgroundTint="#22C55E" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <LinearLayout android:id="@+id/accountListContainer" android:orientation="vertical" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- TAB 4: PENGATURAN AKUN -->
-        <ScrollView android:id="@+id/pageAtur" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Pengaturan Akun" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <Spinner android:id="@+id/spinnerAkunSetting" android:background="#141A23" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="48dp"/>
-                <TextView android:text="Reward minimum" android:textColor="#8B949E" android:textSize="11sp" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etMinReward" android:inputType="numberDecimal" android:text="0" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <TextView android:text="Jeda minimum (detik)" android:textColor="#8B949E" android:textSize="11sp" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etMinDelay" android:inputType="number" android:text="20" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <TextView android:text="Jeda maksimum (detik)" android:textColor="#8B949E" android:textSize="11sp" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etMaxDelay" android:inputType="number" android:text="30" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <TextView android:text="Batas harian follow" android:textColor="#8B949E" android:textSize="11sp" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etLimitFollow" android:inputType="number" android:text="0" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <TextView android:text="Batas harian like" android:textColor="#8B949E" android:textSize="11sp" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etLimitLike" android:inputType="number" android:text="0" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <TextView android:text="Batas harian komentar" android:textColor="#8B949E" android:textSize="11sp" android:layout_marginTop="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <EditText android:id="@+id/etLimitComment" android:inputType="number" android:text="0" android:textColor="#FFFFFF" android:background="#141A23" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <Button android:id="@+id/btnStartBot" android:text="Mulai Bot" android:backgroundTint="#22C55E" android:textColor="#FFFFFF" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <Button android:id="@+id/btnStopBot" android:text="Hentikan Bot" android:backgroundTint="#EF4444" android:textColor="#FFFFFF" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <Button android:id="@+id/btnSaveSetting" android:text="Simpan Pengaturan" android:backgroundTint="#3B82F6" android:textColor="#FFFFFF" android:layout_marginTop="6dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </ScrollView>
-
-        <!-- TAB 5: PROFIL -->
-        <ScrollView android:id="@+id/pageProfil" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:text="Profil Saya" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <LinearLayout android:orientation="vertical" android:background="#141A23" android:padding="16dp" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
-                    <TextView android:text="Saldo Tersedia" android:textColor="#8B949E" android:textSize="11sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:id="@+id/tvProfilSaldo" android:text="$0.0000" android:textColor="#4ADE80" android:textSize="28sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                </LinearLayout>
-                <Button android:id="@+id/btnTarikSaldo" android:text="Tarik Saldo" android:backgroundTint="#F59E0B" android:textColor="#000000" android:layout_marginTop="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-                <Button android:id="@+id/btnLoginPR" android:text="Login PR Social" android:backgroundTint="#3B82F6" android:textColor="#FFFFFF" android:layout_marginTop="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </ScrollView>
-    </FrameLayout>
-
-    <!-- BOTTOM NAV 5 TAB -->
-    <LinearLayout android:orientation="horizontal" android:background="#10161F" android:paddingVertical="6dp" android:layout_width="match_parent" android:layout_height="64dp">
-        <Button android:id="@+id/navBeranda" android:text="Beranda" android:textSize="10sp" android:backgroundTint="#4F7CFF" android:textColor="#FFFFFF" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
-        <Button android:id="@+id/navDaftar" android:text="Daftar" android:textSize="10sp" android:backgroundTint="#10161F" android:textColor="#8B949E" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
-        <Button android:id="@+id/navAkun" android:text="Akun" android:textSize="10sp" android:backgroundTint="#10161F" android:textColor="#8B949E" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
-        <Button android:id="@+id/navAtur" android:text="Atur" android:textSize="10sp" android:backgroundTint="#10161F" android:textColor="#8B949E" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
-        <Button android:id="@+id/navProfil" android:text="Profil" android:textSize="10sp" android:backgroundTint="#10161F" android:textColor="#8B949E" android:layout_weight="1" android:layout_width="0dp" android:layout_height="match_parent"/>
+        <!-- BOTTOM NAV PILL -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:background="#0A0E14"
+            android:gravity="center"
+            android:padding="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <Button
+                android:id="@+id/navBeranda"
+                android:text="Beranda"
+                android:textSize="10sp"
+                android:backgroundTint="#4F7CFF"
+                android:textColor="#FFFFFF"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="44dp"/>
+            <Button
+                android:id="@+id/navDaftar"
+                android:text="Daftar"
+                android:textSize="10sp"
+                android:backgroundTint="#141A23"
+                android:textColor="#8B949E"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="44dp"/>
+            <Button
+                android:id="@+id/navAkun"
+                android:text="Akun"
+                android:textSize="10sp"
+                android:backgroundTint="#141A23"
+                android:textColor="#8B949E"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="44dp"/>
+            <Button
+                android:id="@+id/navAtur"
+                android:text="Atur"
+                android:textSize="10sp"
+                android:backgroundTint="#141A23"
+                android:textColor="#8B949E"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="44dp"/>
+            <Button
+                android:id="@+id/navProfil"
+                android:text="Profil"
+                android:textSize="10sp"
+                android:backgroundTint="#141A23"
+                android:textColor="#8B949E"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="44dp"/>
+        </LinearLayout>
     </LinearLayout>
 
     <WebView android:id="@+id/webPr" android:layout_width="0dp" android:layout_height="0dp"/>
     <WebView android:id="@+id/webIg" android:layout_width="0dp" android:layout_height="0dp"/>
-    <WebView android:id="@+id/webLogin" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
-</LinearLayout>
+
+    <FrameLayout android:id="@+id/loginOverlay" android:visibility="gone" android:background="#000000" android:layout_width="match_parent" android:layout_height="match_parent">
+        <WebView android:id="@+id/webLogin" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="48dp"/>
+        <Button android:id="@+id/btnCloseLogin" android:text="Tutup / Selesai Login" android:backgroundTint="#EF4444" android:textColor="#FFFFFF" android:layout_gravity="top|end" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </FrameLayout>
+</FrameLayout>
